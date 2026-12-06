@@ -126,6 +126,16 @@ form.res .err{color:var(--red);font-size:14px;font-weight:600;margin:0}
   <div class="wrap list" id="list"></div>
 </main>
 
+<style>
+.modal{position:fixed;inset:0;z-index:20;background:rgba(6,20,15,.72);display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.box{background:var(--paper);color:var(--ink);border-radius:14px;padding:28px;max-width:440px;width:100%;text-align:center;display:grid;gap:14px}
+.box h2{font-size:30px}.box p{margin:0}.box .btns{justify-content:center}
+</style>
+<div class="modal" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="box"><h2 id="cTitle">Zrušit rezervaci?</h2><p id="cText">Hledám rezervaci…</p><div class="btns" id="cBtns"></div></div>
+</div>
+
 <footer class="band" style="padding-top:0;color:#a9c5b6;font-size:14px">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center">
     <p style="margin:0;max-width:52em">Ceny jsou opsané z obchodů 6. 12. 2026 a mohou se změnit. E-mail slouží jen k potvrzení a zrušení rezervace, na stránce ho nikdo neuvidí. Děkuju a krásné Vánoce!</p>
@@ -146,8 +156,10 @@ const art={
  palo:()=>`<svg viewBox="0 0 120 90"><path d="M24 62 Q24 78 60 78 Q96 78 96 62 Z" fill="#f2f1ee" stroke="#d6d3cc"/><ellipse cx="60" cy="62" rx="36" ry="7" fill="#fbfaf8" stroke="#d6d3cc"/><rect x="36" y="52" width="52" height="9" rx="3" transform="rotate(-14 60 56)" fill="#c9a074"/><path d="M84 46 q-8 -10 2 -18 q10 -8 0 -20" fill="none" stroke="#b9c2bd" stroke-width="2" stroke-linecap="round"/></svg>`,
  butter:c=>`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="80" rx="44" ry="4" fill="#000" opacity=".12"/><rect x="14" y="66" width="92" height="10" rx="4" fill="${c}"/><path d="M22 66 Q22 30 60 30 Q98 30 98 66 Z" fill="${c}"/><path d="M30 60 Q32 38 58 36" fill="none" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/><rect x="54" y="22" width="12" height="10" rx="4" fill="${c}"/></svg>`,
  candle:()=>`<svg viewBox="0 0 120 90"><path d="M60 82 V58 M60 64 Q40 60 36 40 M60 64 Q80 60 84 40" fill="none" stroke="#b8bcc2" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="82" rx="14" ry="3" fill="#c9cdd2"/><rect x="32" y="12" width="8" height="28" rx="2" fill="#fffdf8" stroke="#e2ddd0"/><rect x="80" y="12" width="8" height="28" rx="2" fill="#fffdf8" stroke="#e2ddd0"/><path d="M36 10 q-3 -5 0 -9 q3 4 0 9 M84 10 q-3 -5 0 -9 q3 4 0 9" fill="#e9b949"/></svg>`,
- mirror:()=>`<svg viewBox="0 0 120 90"><rect x="24" y="8" width="72" height="74" rx="4" fill="#e8ebee" stroke="#c4c9ce"/><rect x="30" y="14" width="29" height="62" rx="2" fill="#cfe3ee"/><rect x="61" y="14" width="29" height="62" rx="2" fill="#cfe3ee"/><path d="M34 70 L52 20 M66 70 L80 30" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="24" y="8" width="72" height="4" rx="2" fill="#fff6c9"/></svg>`
-};
+ mirror:()=>`<svg viewBox="0 0 120 90"><rect x="24" y="8" width="72" height="74" rx="4" fill="#e8ebee" stroke="#c4c9ce"/><rect x="30" y="14" width="29" height="62" rx="2" fill="#cfe3ee"/><rect x="61" y="14" width="29" height="62" rx="2" fill="#cfe3ee"/><path d="M34 70 L52 20 M66 70 L80 30" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="24" y="8" width="72" height="4" rx="2" fill="#fff6c9"/></svg>`,
+ steamer:()=>`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="84" rx="30" ry="3" fill="#000" opacity=".12"/><path d="M40 20 Q40 10 52 10 L72 10 Q84 10 84 22 L80 50 Q78 58 70 58 L54 58 Q46 58 44 50Z" fill="#2f5fa8"/><rect x="38" y="8" width="50" height="10" rx="5" fill="#c9d3e3"/><path d="M58 58 L56 82 L68 82 L66 58Z" fill="#244d8c"/><path d="M50 4 q-4 -6 2 -10 M64 4 q-4 -6 2 -10 M78 4 q-4 -6 2 -10" fill="none" stroke="#b9c2bd" stroke-width="2" stroke-linecap="round" transform="translate(0 6)"/><circle cx="66" cy="34" r="4" fill="#fff" opacity=".8"/></svg>`,
+ sponge:()=>`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="80" rx="40" ry="4" fill="#000" opacity=".1"/><path d="M22 40 L98 40 L92 70 Q90 76 84 76 L36 76 Q30 76 28 70Z" fill="#7fb6c9"/><path d="M28 48 H92 M30 56 H90 M32 64 H88" stroke="#5f97ab" stroke-width="2"/><rect x="34" y="26" width="52" height="16" rx="4" fill="#f2d14b"/><rect x="34" y="34" width="52" height="8" rx="3" fill="#4f8f5a"/><circle cx="22" cy="58" r="6" fill="#cfe3ea"/><circle cx="98" cy="58" r="6" fill="#cfe3ea"/></svg>`
+};;
 /* Kategorie → přání. Klíče (key, id) musí sedět s WISHES v Apps Scriptu. */
 const cats=[
  {id:'nabytek',title:'Nábytek',wishes:[
@@ -157,12 +169,15 @@ const cats=[
    {id:'vihals',n:'VIHALS rozkládací stůl',d:'Bílá, 84/120 × 74 cm',p:1490,shop:'IKEA',u:'https://www.ikea.com/cz/cs/p/vihals-rozkladaci-stul-bila-90569097/',img:'https://www.ikea.com/cz/cs/images/products/vihals-rozkladaci-stul-bila__1370484_pe958738_s5.jpg',a:art.table('#f1f1ec')}]}]},
  {id:'kuchyne',title:'Kuchyně a stolování',wishes:[
   {key:'slehac',items:[{id:'slehac',n:'Ruční šlehač Concept SR3390',d:'Bílý, 500 W, 5 rychlostí, metly i hnětací háky',p:499,shop:'Alza',u:'https://www.alza.cz/concept-sr3390-d12486773.htm',a:art.mixer()}]},
+  {key:'houbicka',items:[{id:'houbicka',n:'Držák houbičky Battigia',d:'Blim Plus, barva Ocean Light, k dřezu na přísavky',p:237,shop:'Alza',u:'https://www.alza.cz/blim-plus-drzak-houbicky-battigia-ps2-310-ocean-light-d7746705.htm',img:'https://image.alza.cz/products/PONmar153/PONmar153.jpg?width=500&height=500',a:art.sponge()}]},
   {key:'maslenka',title:'Máslenka',pick:true,hint:'Vyberte jednu.',items:[
    {id:'duo',n:'Kameninová máslenka Duo',d:'Modrá, 16 × 10,5 × 8 cm, ONA',p:429,shop:'Bonami',u:'https://www.bonami.cz/p/modra-kameninova-maslenka-duo-ona',img:'https://1.bonami.cz/images/fit-crop-fill/a7/e3/a7e328fb131b5b515d7c0afaadd6f3aeabd21bf0-1000x1000.jpeg',a:art.butter('#4a6fa5')},
    {id:'chocolate',n:'Keramická máslenka Chocolate',d:'Růžovo-hnědá, ručně malovaná, water-lock',p:990,shop:'Terrina',u:'https://terrina.cz/products/keramicka-maslenka-chocolate',img:'https://terrina.cz/cdn/shop/files/92b7eea529960a79ebcffaba0211fc26714cbe7817b48f52a29ff13f2a976605.jpg?v=1778918068',a:art.butter('#9c6b5e')},
    {id:'myrtille',n:'Máselnička Myrtille',d:'Ručně vyrobená',p:739,shop:'Westwing',u:'https://www.westwing.cz/myrtille-s1-butter-dish-en-26wes13631.html?simple=DEQ26WES13631-576854',a:art.butter('#8f8fb8')}]}]},
  {id:'koupelna',title:'Koupelna',wishes:[
   {key:'zrcadlo',items:[{id:'zrcadlo',n:'Zrcadlová skříňka s osvětlením',d:'Šířka 60 cm, LED a funkce proti zamlžování',p:2179,shop:'Kaufland',u:'https://www.kaufland.cz/product/628671428/',img:'https://media.cdn.kaufland.de/product-images/original/9b45ab7f7b3c36b792140d5c9aa22c7a.jpg',a:art.mirror()}]}]},
+ {id:'domacnost',title:'Domácnost',wishes:[
+  {key:'naparovac',items:[{id:'naparovac',n:'Ruční napařovač Philips 5000 Series',d:'STH5030/20, modrý, 1 400 W, bez žehlicího prkna',p:1599,shop:'Alza',u:'https://www.alza.cz/philips-5000-series-sth5030-20-d12585351.htm',img:'https://image.alza.cz/products/PHINO91/PHINO91.jpg?width=500&height=500',a:art.steamer()}]}]},
  {id:'dekorace',title:'Dekorace a vůně',wishes:[
   {key:'svicen',items:[{id:'svicen',n:'SILVERPÄRON svícen na 2 svíčky',d:'Stříbrná, 20 cm',p:249,shop:'IKEA',u:'https://www.ikea.com/cz/cs/p/silverpaeron-svicen-na-2-svicky-stribrna-40574987/',img:'https://www.ikea.com/cz/cs/images/products/silverpaeron-svicen-na-2-svicky-stribrna__1234715_ph179123_s.jpg',a:art.candle()}]},
   {key:'palo',items:[{id:'palo',n:'Dárkový set Očista prostoru',d:'Palo Santo a betonový stojánek',note:'Stojan bílý, Palo Santo „ochrana a očista“.',p:499,shop:'Lunith',u:'https://lunith.cz/produkt/darkovy-set-ocista-prostoru/',img:'https://lunith.cz/wp-content/uploads/2025/11/Navrhova-plocha-2-kopie-2.webp',a:art.palo()}]}]}
@@ -270,7 +285,33 @@ $('hideBtn').addEventListener('click',()=>{hide=!hide;store.set('hideRez',hide);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!open)load()});
 setInterval(()=>{if(!document.hidden&&!busy&&!open)load()},30000);
 
+/* ---- zrušení rezervace z odkazu v e-mailu (?zrusit=token) ---- */
+async function api(body){const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});return r.json()}
+async function cancelFlow(token){
+ const m=$('cancelModal'),t=$('cText'),b=$('cBtns'),h=$('cTitle');
+ const close=()=>{m.classList.remove('on');try{history.replaceState(null,'',location.pathname)}catch(e){}};
+ const done=(title,text)=>{h.textContent=title;t.textContent=text;b.innerHTML='<button class="btn main" id="cClose">Zpět na seznam</button>';$('cClose').onclick=close;$('cClose').focus()};
+ m.classList.add('on');
+ if(demo){done('Ukázkový režim','Zrušení funguje až po propojení s Apps Scriptem.');return}
+ try{
+  const f=await api({action:'lookup',token});
+  if(!f.ok){done('Rezervace už neexistuje','Buď už byla zrušená, nebo je odkaz neplatný.');return}
+  h.textContent='Zrušit rezervaci?';t.textContent=String(f.title||'');
+  b.innerHTML='<button class="btn main" id="cYes">Ano, zrušit</button><button class="btn" id="cNo">Ponechat</button>';
+  $('cNo').onclick=close;$('cYes').focus();
+  $('cYes').onclick=async()=>{
+   $('cYes').disabled=true;$('cYes').textContent='Ruším…';
+   try{const r=await api({action:'cancel',token});
+    if(r.ok){delete mine[f.key];store.set('mineRez',mine);delete rez[f.key];render();done('Hotovo','Rezervace je zrušená a dárek je zase volný.');load()}
+    else done('Rezervace už neexistuje','Buď už byla zrušená, nebo je odkaz neplatný.');
+   }catch(e){done('Nepovedlo se','Zkuste to prosím za chvíli znovu.')}
+  };
+ }catch(e){done('Nepovedlo se','Nepodařilo se spojit se serverem. Zkuste odkaz otevřít znovu.')}
+}
+const cancelToken=new URLSearchParams(location.search).get('zrusit');
+
 render();load();
+if(cancelToken)cancelFlow(cancelToken);
 }
 </script>
 </body>
