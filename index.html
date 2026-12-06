@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veroničin seznam přání</title>
+<meta name="description" content="Co bych si letos přála pod stromeček. Vyberte dárek a zarezervujte ho, ať se nic nezdvojí.">
+<meta property="og:title" content="Veroničin seznam přání">
+<meta property="og:description" content="Vyberte dárek a zarezervujte ho jen pomocí e-mailu.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 L54 56 H10Z' fill='%232f8a5e'/%3E%3Crect x='28' y='54' width='8' height='8' fill='%236b4226'/%3E%3Ccircle cx='32' cy='6' r='5' fill='%23e9b949'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vřelý, osobní, krátký – dopis Ježíškovi, ne e-shop
+   IDEA: dárkové visačky zavěšené na jedličce; zarezervované přání je visačka, která už „visí na dárku“ – zašedlá s razítkem
+   PICTURE: jedlička z visaček v hlavičce, u každého přání skutečná fotka produktu (kreslená ilustrace jako záloha)
+   COLOUR and TYPE: jehličnatá zelená plocha, bílý papír visaček, brusinková červená; DM Serif Display + Manrope
+   LAYOUT: hlavička, lišta kategorií a stav rezervací, pak kategorie s mřížkou visaček */
+:root{color-scheme:light dark;--bg:#123d30;--paper:#fffdf8;--ink:#17261f;--muted:#5b6b62;--on:#f4f1e8;--soft:#cfe0d6;--red:#d7263d;--gold:#e9b949;--line:#e6e1d4;--well:#f6f3ea}
+@media (prefers-color-scheme:dark){:root{--bg:#0b231c;--paper:#18332a;--ink:#eef3ee;--muted:#a9bbb0;--line:#2b4a3e;--well:#1f3d32}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--gold);color:#3a2a05;text-align:center;font-weight:600;font-size:14px;padding:8px 16px;display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero p{max-width:34em;color:var(--soft);font-size:17px;margin:16px 0 0}
+.how{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0 0;padding:0;list-style:none;color:var(--on);font-weight:600;font-size:15px}
+.how li{display:flex;align-items:center;gap:8px}.how b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#3a2a05;font-size:14px}
+.tree{width:100%;height:auto;display:block;max-height:400px}
+.swing{transform-origin:top center;animation:sw 5s ease-in-out infinite alternate}.swing:nth-of-type(2n){animation-duration:6.5s}
+@keyframes sw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.tree{max-height:240px}}
+</style>
+<div class="demo" id="demo">Ukázkový režim: rezervace se ukládají jen v tomto prohlížeči. Po doplnění adresy Apps Scriptu začnou fungovat pro všechny.</div>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Co bych si letos přála pod stromeček</h1>
+      <p>Vyberte si dárek a zarezervujte ho. Ostatní pak uvidí, že ho už někdo kupuje, a nic se nezdvojí. Kde je víc variant, stačí jedna.</p>
+      <ol class="how"><li><b>1</b>Vyberte dárek</li><li><b>2</b>Zadejte e-mail</li><li><b>3</b>Přijde potvrzení a odkaz na zrušení</li></ol>
+    </div>
+    <svg class="tree" viewBox="0 0 520 420" role="img" aria-label="Jedlička ozdobená dárkovými visačkami">
+      <defs>
+        <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8a5e"/><stop offset="1" stop-color="#1a5a3d"/></linearGradient>
+        <g id="tag"><path d="M0 0 L26 0 L34 10 L34 46 L-8 46 L-8 10 Z" fill="#fffdf8"/><circle cx="13" cy="9" r="3.2" fill="#123d30"/></g>
+      </defs>
+      <rect x="240" y="360" width="40" height="46" rx="4" fill="#6b4226"/>
+      <path d="M260 40 L420 370 L100 370 Z" fill="url(#tg)"/><path d="M260 40 L420 370 L260 370 Z" fill="#000" opacity=".12"/>
+      <path d="M150 300 Q260 340 380 290 M175 230 Q260 262 350 222 M205 160 Q260 182 318 152" stroke="#e9b949" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <path d="M260 14 l8 18 20 2 -15 13 5 20 -18 -11 -18 11 5 -20 -15 -13 20 -2z" fill="#e9b949"/>
+      <g class="swing"><line x1="200" y1="300" x2="200" y2="318" stroke="#e9b949" stroke-width="2"/><use href="#tag" x="187" y="316"/><rect x="183" y="340" width="34" height="4" rx="2" fill="#d7263d"/></g>
+      <g class="swing"><line x1="320" y1="296" x2="320" y2="314" stroke="#e9b949" stroke-width="2"/><use href="#tag" x="307" y="312"/><rect x="303" y="336" width="34" height="4" rx="2" fill="#123d30"/></g>
+      <g class="swing"><line x1="232" y1="236" x2="232" y2="252" stroke="#e9b949" stroke-width="2"/><use href="#tag" x="219" y="250"/><rect x="215" y="274" width="34" height="4" rx="2" fill="#e9b949"/></g>
+      <g class="swing"><line x1="300" y1="200" x2="300" y2="216" stroke="#e9b949" stroke-width="2"/><use href="#tag" x="287" y="214"/><rect x="283" y="238" width="34" height="4" rx="2" fill="#d7263d"/></g>
+      <g class="swing"><line x1="262" y1="128" x2="262" y2="142" stroke="#e9b949" stroke-width="2"/><use href="#tag" x="249" y="140"/><rect x="245" y="164" width="34" height="4" rx="2" fill="#123d30"/></g>
+      <circle cx="160" cy="352" r="9" fill="#d7263d"/><circle cx="372" cy="352" r="9" fill="#e9b949"/><circle cx="196" cy="208" r="7" fill="#d7263d"/><circle cx="342" cy="262" r="7" fill="#fffdf8"/>
+      <rect x="360" y="360" width="70" height="46" rx="4" fill="#d7263d"/><rect x="390" y="360" width="10" height="46" fill="#e9b949"/>
+      <rect x="92" y="372" width="56" height="34" rx="4" fill="#fffdf8"/><rect x="116" y="372" width="8" height="34" fill="#d7263d"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid #2c5d4a;padding:10px max(5vw,16px)}
+.navin{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3d7560;color:var(--on);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.chip:hover{background:#1c5442}.chip small{font-size:13px;color:var(--soft)}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:20px;color:var(--soft)}
+.status b{color:var(--on)}
+.meter{flex:1 1 220px;max-width:360px;height:8px;border-radius:9px;background:#24574a;overflow:hidden}.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+.alert{margin:14px 0 0;padding:12px 16px;border-radius:10px;background:#2a1f12;color:#ffe2a8;font-size:15px;display:none}
+</style>
+<nav class="nav" aria-label="Kategorie"><div class="wrap navin" id="nav"></div></nav>
+<section class="band" style="padding-block:0">
+  <div class="wrap">
+    <div class="status"><span id="stat" aria-live="polite">Načítám rezervace…</span><div class="meter" aria-hidden="true"><i id="meter"></i></div></div>
+    <p class="alert" id="alert" role="status"></p>
+  </div>
+</section>
+
+<style>
+.list{display:grid;gap:clamp(36px,5vw,64px)}
+.cat>h2{font-size:clamp(28px,3.8vw,40px);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.cat>h2 small{font:600 15px Manrope,sans-serif;color:var(--soft)}
+.sub{margin-top:22px}.sub>h3{font-size:22px;color:var(--on)}
+.hint{color:var(--soft);margin:6px 0 0}
+.hint em{font-style:normal;background:var(--red);color:#fff;padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px;margin-inline-end:8px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:16px}
+.card{position:relative;background:var(--paper);color:var(--ink);border-radius:6px 6px 14px 14px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;clip-path:polygon(18% 0,82% 0,100% 7%,100% 100%,0 100%,0 7%);transition:filter .3s,opacity .3s}
+.card::before{content:"";position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg)}
+.pic{position:relative;background:var(--well);border-radius:10px;aspect-ratio:4/3;display:grid;place-items:center;margin-top:14px;overflow:hidden}
+.pic svg{width:78%;height:auto}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:8px}
+.card h3{font-size:22px}.meta{color:var(--muted);font-size:15px;margin:0}
+.note{font-size:15px;margin:0;padding:8px 12px;border-radius:8px;background:#fdecee;color:#8a1426}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px dashed var(--line);margin-top:auto}
+.price{font-family:"DM Serif Display",serif;font-size:26px;white-space:nowrap}.shop{font-size:13px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;font:700 15px Manrope,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;border:2px solid var(--red);background:transparent;color:var(--red)}
+.btn.main{background:var(--red);color:#fff}.btn.main:hover{background:#b81d32;border-color:#b81d32}
+.btn:disabled{opacity:.5;cursor:default}
+.taken{filter:grayscale(1);opacity:.62}
+.stamp{position:absolute;z-index:2;inset:auto 10px 10px auto;transform:rotate(-6deg);background:#fffdf8;color:#123d30;border:2px solid #123d30;border-radius:6px;padding:4px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.mine{outline:3px solid var(--gold);outline-offset:-3px}
+.mine .stamp{background:var(--gold);border-color:#7a5a10;color:#3a2a05}
+.mineNote{font-size:14px;color:var(--muted);margin:0}
+form.res{display:grid;gap:10px;padding:14px;border-radius:10px;background:var(--well)}
+form.res b{font-size:15px}
+form.res label{display:grid;gap:4px;font-size:14px;font-weight:600}
+form.res input{font:16px Manrope,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid #b9c4bd;background:#fff;color:#17261f}
+form.res .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form.res small{color:var(--muted);font-size:13px;line-height:1.4}
+form.res .err{color:var(--red);font-size:14px;font-weight:600;margin:0}
+</style>
+<main class="band" style="padding-top:clamp(24px,3vw,40px)">
+  <div class="wrap list" id="list"></div>
+</main>
+
+<footer class="band" style="padding-top:0;color:#a9c5b6;font-size:14px">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center">
+    <p style="margin:0;max-width:52em">Ceny jsou opsané z obchodů 6. 12. 2026 a mohou se změnit. E-mail slouží jen k potvrzení a zrušení rezervace, na stránce ho nikdo neuvidí. Děkuju a krásné Vánoce!</p>
+    <button class="btn" id="hideBtn" style="color:#cfe0d6;border-color:#3d7560"></button>
+  </div>
+</footer>
+
+<script>
+{
+/* ======== NASTAVENÍ ======== */
+/* Sem vložte adresu nasazeného Apps Scriptu (končí na /exec). Prázdná = ukázkový režim. */
+const API = 'https://script.google.com/macros/s/AKfycbxBqj3GyDG5Bqce7Km105vB7cby-mD-yS29qXKL_CwgzWVY7NS364emBz6XzDRhvNborg/exec';
+/* =========================== */
+
+const art={
+ table:c=>`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="82" rx="46" ry="4" fill="#000" opacity=".12"/><rect x="14" y="26" width="92" height="9" rx="2" fill="${c}"/><rect x="14" y="33" width="92" height="3" fill="#000" opacity=".15"/><rect x="22" y="36" width="6" height="44" fill="${c}"/><rect x="92" y="36" width="6" height="44" fill="${c}"/></svg>`,
+ mixer:()=>`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="84" rx="34" ry="3" fill="#000" opacity=".12"/><path d="M28 22 Q30 12 46 12 L88 12 Q98 12 98 22 L98 38 Q98 46 88 46 L40 46 Q28 46 28 36Z" fill="#f4f4f2" stroke="#c9ccc8"/><path d="M58 12 Q74 0 90 12" fill="none" stroke="#c9ccc8" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="28" r="4" fill="#d7263d"/><path d="M50 46 v18 q-6 10 0 18 q6 -8 0 -18 M70 46 v18 q-6 10 0 18 q6 -8 0 -18" fill="none" stroke="#9aa09c" stroke-width="2.5"/></svg>`,
+ palo:()=>`<svg viewBox="0 0 120 90"><path d="M24 62 Q24 78 60 78 Q96 78 96 62 Z" fill="#f2f1ee" stroke="#d6d3cc"/><ellipse cx="60" cy="62" rx="36" ry="7" fill="#fbfaf8" stroke="#d6d3cc"/><rect x="36" y="52" width="52" height="9" rx="3" transform="rotate(-14 60 56)" fill="#c9a074"/><path d="M84 46 q-8 -10 2 -18 q10 -8 0 -20" fill="none" stroke="#b9c2bd" stroke-width="2" stroke-linecap="round"/></svg>`,
+ butter:c=>`<svg viewBox="0 0 120 90"><ellipse cx="60" cy="80" rx="44" ry="4" fill="#000" opacity=".12"/><rect x="14" y="66" width="92" height="10" rx="4" fill="${c}"/><path d="M22 66 Q22 30 60 30 Q98 30 98 66 Z" fill="${c}"/><path d="M30 60 Q32 38 58 36" fill="none" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/><rect x="54" y="22" width="12" height="10" rx="4" fill="${c}"/></svg>`,
+ candle:()=>`<svg viewBox="0 0 120 90"><path d="M60 82 V58 M60 64 Q40 60 36 40 M60 64 Q80 60 84 40" fill="none" stroke="#b8bcc2" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="60" cy="82" rx="14" ry="3" fill="#c9cdd2"/><rect x="32" y="12" width="8" height="28" rx="2" fill="#fffdf8" stroke="#e2ddd0"/><rect x="80" y="12" width="8" height="28" rx="2" fill="#fffdf8" stroke="#e2ddd0"/><path d="M36 10 q-3 -5 0 -9 q3 4 0 9 M84 10 q-3 -5 0 -9 q3 4 0 9" fill="#e9b949"/></svg>`,
+ mirror:()=>`<svg viewBox="0 0 120 90"><rect x="24" y="8" width="72" height="74" rx="4" fill="#e8ebee" stroke="#c4c9ce"/><rect x="30" y="14" width="29" height="62" rx="2" fill="#cfe3ee"/><rect x="61" y="14" width="29" height="62" rx="2" fill="#cfe3ee"/><path d="M34 70 L52 20 M66 70 L80 30" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="24" y="8" width="72" height="4" rx="2" fill="#fff6c9"/></svg>`
+};
+/* Kategorie → přání. Klíče (key, id) musí sedět s WISHES v Apps Scriptu. */
+const cats=[
+ {id:'nabytek',title:'Nábytek',wishes:[
+  {key:'stul',title:'Jídelní stůl',pick:true,hint:'Vyberte jeden – líbí se mi všechny tři.',items:[
+   {id:'tonstad',n:'TONSTAD rozkládací stůl',d:'Dýha dub, 80/120 × 70 cm, pro 2–4 osoby',p:4990,shop:'IKEA',u:'https://www.ikea.com/cz/cs/p/tonstad-rozkladaci-stul-dyha-dub-10562504/',img:'https://www.ikea.com/cz/cs/images/products/tonstad-rozkladaci-stul-dyha-dub__1467535_pe995758_s5.jpg',a:art.table('#c8955a')},
+   {id:'lisabo',n:'LISABO stůl',d:'Dýha jasan, 88 × 78 cm',p:2990,shop:'IKEA',u:'https://www.ikea.com/cz/cs/p/lisabo-stul-dyha-jasan-40563776/',img:'https://www.ikea.com/cz/cs/images/products/lisabo-stul-dyha-jasan__1265110_pe927512_s5.jpg',a:art.table('#e2c9a0')},
+   {id:'vihals',n:'VIHALS rozkládací stůl',d:'Bílá, 84/120 × 74 cm',p:1490,shop:'IKEA',u:'https://www.ikea.com/cz/cs/p/vihals-rozkladaci-stul-bila-90569097/',img:'https://www.ikea.com/cz/cs/images/products/vihals-rozkladaci-stul-bila__1370484_pe958738_s5.jpg',a:art.table('#f1f1ec')}]}]},
+ {id:'kuchyne',title:'Kuchyně a stolování',wishes:[
+  {key:'slehac',items:[{id:'slehac',n:'Ruční šlehač Concept SR3390',d:'Bílý, 500 W, 5 rychlostí, metly i hnětací háky',p:499,shop:'Alza',u:'https://www.alza.cz/concept-sr3390-d12486773.htm',a:art.mixer()}]},
+  {key:'maslenka',title:'Máslenka',pick:true,hint:'Vyberte jednu.',items:[
+   {id:'duo',n:'Kameninová máslenka Duo',d:'Modrá, 16 × 10,5 × 8 cm, ONA',p:429,shop:'Bonami',u:'https://www.bonami.cz/p/modra-kameninova-maslenka-duo-ona',img:'https://1.bonami.cz/images/fit-crop-fill/a7/e3/a7e328fb131b5b515d7c0afaadd6f3aeabd21bf0-1000x1000.jpeg',a:art.butter('#4a6fa5')},
+   {id:'chocolate',n:'Keramická máslenka Chocolate',d:'Růžovo-hnědá, ručně malovaná, water-lock',p:990,shop:'Terrina',u:'https://terrina.cz/products/keramicka-maslenka-chocolate',img:'https://terrina.cz/cdn/shop/files/92b7eea529960a79ebcffaba0211fc26714cbe7817b48f52a29ff13f2a976605.jpg?v=1778918068',a:art.butter('#9c6b5e')},
+   {id:'myrtille',n:'Máselnička Myrtille',d:'Ručně vyrobená',p:739,shop:'Westwing',u:'https://www.westwing.cz/myrtille-s1-butter-dish-en-26wes13631.html?simple=DEQ26WES13631-576854',a:art.butter('#8f8fb8')}]}]},
+ {id:'koupelna',title:'Koupelna',wishes:[
+  {key:'zrcadlo',items:[{id:'zrcadlo',n:'Zrcadlová skříňka s osvětlením',d:'Šířka 60 cm, LED a funkce proti zamlžování',p:2179,shop:'Kaufland',u:'https://www.kaufland.cz/product/628671428/',img:'https://media.cdn.kaufland.de/product-images/original/9b45ab7f7b3c36b792140d5c9aa22c7a.jpg',a:art.mirror()}]}]},
+ {id:'dekorace',title:'Dekorace a vůně',wishes:[
+  {key:'svicen',items:[{id:'svicen',n:'SILVERPÄRON svícen na 2 svíčky',d:'Stříbrná, 20 cm',p:249,shop:'IKEA',u:'https://www.ikea.com/cz/cs/p/silverpaeron-svicen-na-2-svicky-stribrna-40574987/',img:'https://www.ikea.com/cz/cs/images/products/silverpaeron-svicen-na-2-svicky-stribrna__1234715_ph179123_s.jpg',a:art.candle()}]},
+  {key:'palo',items:[{id:'palo',n:'Dárkový set Očista prostoru',d:'Palo Santo a betonový stojánek',note:'Stojan bílý, Palo Santo „ochrana a očista“.',p:499,shop:'Lunith',u:'https://lunith.cz/produkt/darkovy-set-ocista-prostoru/',img:'https://lunith.cz/wp-content/uploads/2025/11/Navrhova-plocha-2-kopie-2.webp',a:art.palo()}]}]}
+];
+const allWishes=cats.flatMap(c=>c.wishes);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kc=n=>n.toLocaleString('cs-CZ').replace(/\s/g,' ')+' Kč';
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let rez={};            /* key → item, ze serveru */
+let ready=false,failed=false,busy='',open='',formErr='';
+let mine=store.get('mineRez',{});   /* co jsem si zarezervoval/a já (jen v tomto prohlížeči) */
+let hide=store.get('hideRez',false);
+let draft=store.get('draft',{email:'',name:''});
+const demo=!API;
+if(demo) $('demo').style.display='block';
+
+/* ---- komunikace se serverem ---- */
+async function load(){
+ if(demo){rez=store.get('demoRez',{});ready=true;render();return}
+ try{
+  const r=await fetch(API,{cache:'no-store'});const j=await r.json();
+  const next={};for(const x of (j.rez||[]))if(typeof x.key==='string')next[x.key]=String(x.item);
+  rez=next;ready=true;failed=false;
+  for(const k of Object.keys(mine))if(!rez[k])delete mine[k];store.set('mineRez',mine);
+ }catch(e){failed=!ready}
+ render();
+}
+async function reserve(payload){
+ if(demo){const d=store.get('demoRez',{});if(d[payload.key])return{ok:false,error:'taken'};d[payload.key]=payload.item;store.set('demoRez',d);return{ok:true}}
+ const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'reserve',...payload})});
+ return r.json();
+}
+
+/* ---- vykreslení ---- */
+function formHtml(w,i){
+ return `<form class="res" data-k="${w.key}" data-i="${i.id}" novalidate>
+  <b>Rezervace dárku</b>
+  <label>Váš e-mail<input type="email" name="email" required autocomplete="email" inputmode="email" value="${esc(draft.email)}"></label>
+  <label>Jméno (nepovinné)<input type="text" name="name" autocomplete="given-name" value="${esc(draft.name)}"></label>
+  <label class="hp" aria-hidden="true">Web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+  ${formErr?`<p class="err">${esc(formErr)}</p>`:''}
+  <small>Pošleme vám potvrzení s odkazem na zrušení. E-mail nikdo jiný neuvidí.</small>
+  <div class="btns"><button class="btn main" type="submit" ${busy?'disabled':''}>${busy?'Ukládám…':'Potvrdit rezervaci'}</button><button class="btn" type="button" data-act="close">Zpět</button></div>
+ </form>`;
+}
+function cardHtml(w,i){
+ const r=hide?null:rez[w.key];
+ const thisOne=r===i.id, isMine=thisOne&&mine[w.key]===i.id;
+ let cls='card',stamp='',body='';
+ if(r){
+  cls+=isMine?' mine':' taken';
+  stamp=`<span class="stamp">${thisOne?(isMine?'Rezervujete vy':'Už si někdo zarezervoval'):'Zarezervovaná jiná varianta'}</span>`;
+  if(isMine) body=`<p class="mineNote">Potvrzení s odkazem na zrušení máte v e-mailu.</p>`;
+ }else if(open===i.id) body=formHtml(w,i);
+ const reserveBtn=!r&&ready&&!hide&&open!==i.id?`<button class="btn main" data-act="open" data-i="${i.id}">Zarezervovat</button>`:'';
+ const pic=`<div class="pic">${i.a}${i.img?`<img src="${esc(i.img)}" alt="${esc(i.n)}" loading="lazy" referrerpolicy="no-referrer">`:''}${stamp}</div>`;
+ return `<article class="${cls}">${pic}<h3>${esc(i.n)}</h3><p class="meta">${esc(i.d)}</p>${i.note?`<p class="note">${esc(i.note)}</p>`:''}${body}<div class="foot"><div><div class="price">${kc(i.p)}</div><div class="shop">${esc(i.shop)}</div></div><div class="btns">${reserveBtn}<a class="btn" href="${esc(i.u)}" target="_blank" rel="noopener">Do obchodu</a></div></div></article>`;
+}
+function render(){
+ const active=document.activeElement, focusName=active&&active.form?active.name:null;
+ const free=c=>c.wishes.filter(w=>!rez[w.key]).length;
+ $('nav').innerHTML=cats.map(c=>`<a class="chip" href="#${c.id}">${esc(c.title)}<small>${hide||!ready?c.wishes.length:free(c)+' z '+c.wishes.length+' volných'}</small></a>`).join('');
+ $('list').innerHTML=cats.map(c=>{
+  const singles=c.wishes.filter(w=>!w.pick), picks=c.wishes.filter(w=>w.pick);
+  const s=singles.length?`<div class="cards">${singles.flatMap(w=>w.items.map(i=>cardHtml(w,i))).join('')}</div>`:'';
+  const p=picks.map(w=>`<div class="sub"><h3>${esc(w.title)}</h3><p class="hint"><em>jedno z ${w.items.length}</em>${esc(w.hint)}</p><div class="cards">${w.items.map(i=>cardHtml(w,i)).join('')}</div></div>`).join('');
+  return `<section class="cat" id="${c.id}"><h2>${esc(c.title)}<small>${c.wishes.length} ${c.wishes.length===1?'přání':'přání'}</small></h2>${s}${p}</section>`;
+ }).join('');
+ const total=allWishes.length, taken=allWishes.filter(w=>rez[w.key]).length;
+ if(failed) $('stat').textContent='Rezervace se teď nepodařilo načíst. Zkuste stránku obnovit.';
+ else if(!ready) $('stat').textContent='Načítám rezervace…';
+ else if(hide) $('stat').textContent='Rezervace jsou skryté – ať máte překvapení.';
+ else $('stat').innerHTML=`Zarezervováno <b>${taken} z ${total}</b> přání${taken===total?' – všechno je rozebrané, děkuju!':''}`;
+ $('meter').style.width=(ready&&!hide?taken/total*100:0)+'%';
+ $('hideBtn').textContent=hide?'Zobrazit rezervace':'Jsem Veronika – schovat rezervace';
+ if(focusName){const f=$('list').querySelector('form.res [name="'+focusName+'"]');if(f)f.focus()}
+}
+function alertMsg(t){const a=$('alert');a.textContent=t;a.style.display=t?'block':'none'}
+
+/* ---- události ---- */
+document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')e.target.remove()},true);
+$('list').addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||busy)return;
+ if(b.dataset.act==='open'){open=b.dataset.i;formErr='';render();const f=$('list').querySelector('form.res input[name=email]');if(f)f.focus()}
+ if(b.dataset.act==='close'){open='';formErr='';render()}
+});
+$('list').addEventListener('input',e=>{const f=e.target.closest('form.res');if(!f)return;draft={email:f.email.value,name:f.name.value};store.set('draft',draft)});
+$('list').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target;if(busy)return;
+ const email=f.email.value.trim(), name=f.name.value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)){formErr='Zkontrolujte prosím e-mail.';render();return}
+ const key=f.dataset.k,item=f.dataset.i;
+ busy=key;formErr='';render();
+ try{
+  const res=await reserve({key,item,email,name,website:f.website.value});
+  if(res.ok){mine[key]=item;store.set('mineRez',mine);rez[key]=item;open='';alertMsg(demo?'Zarezervováno (ukázkový režim).':'Hotovo! Potvrzení jsme poslali na '+email+'.')}
+  else if(res.error==='taken'){open='';alertMsg('Tohle přání si mezitím zarezervoval někdo jiný.');await load()}
+  else formErr=res.error==='email'?'Zkontrolujte prosím e-mail.':'Nepovedlo se to uložit, zkuste to prosím znovu.';
+ }catch(err){formErr='Nepovedlo se spojit se serverem, zkuste to prosím znovu.'}
+ busy='';render();
+});
+$('hideBtn').addEventListener('click',()=>{hide=!hide;store.set('hideRez',hide);render()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!open)load()});
+setInterval(()=>{if(!document.hidden&&!busy&&!open)load()},30000);
+
+render();load();
+}
+</script>
+</body>
+</html>
